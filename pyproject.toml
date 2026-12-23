@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lingofuse-python-agent"
+version = "1.0.0"
+description = "Official Python client for Z-AgentHub over the unified LingoFuse JSON protocol"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "老张", email = "passbyyou888@outlook.com" }]
+keywords = ["agent", "ai-agent", "lingofuse", "z-agenthub", "json-rpc", "mcp"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: Microsoft :: Windows",
+]
+
+[project.scripts]
+z_agenthub_probe = "z_agenthub.probe:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,8 +1,52 @@
 # LingoFuse-pythonAgent — Z-AgentHub 官方 Python 客户端
 
+[English](README.md) | 简体中文
+
 **Z-AgentHub 官方 Python 客户端。** 通过统一的 LingoFuse JSON 协议接入，不包含自建 LLM 或本地智能体服务。
 
 模型调用、多模态输入、结构化输出、会话、任务编排、MCP 与鉴权全部由 Z-AgentHub 提供；本仓库只提供类型化 Python 客户端、可替换的 Transport 边界和互通探针。
+
+---
+
+<!-- z-agenthub-language-fit-start -->
+
+## Python：别再把原型脚本直接当生产 Agent
+
+Python 最容易把数据工作和内部工具变成 Agent，也最容易让一份 Notebook 脚本悄悄变成没鉴权、没队列、没审计的无人服务。这个客户端划了一条清楚的线：Python 提供工具和数据，Z-AgentHub 提供 Agent 运行时。
+
+### 原型工具如何变成受治理的 Agent 动作
+
+```mermaid
+flowchart LR
+    Script["现有 Python 脚本或 Notebook"] --> Tool["Python 工具提供者"]
+    Tool -->|"LingoFuse JSON"| Hub["Z-AgentHub 运行时"]
+    Hub --> Model["模型与 MCP 工具"]
+    Hub --> Session["共享会话状态"]
+    Session --> Client["任意受支持语言客户端"]
+    Tool --> Data["数据与内部 API"]
+```
+
+### Python 原型为什么变脆
+
+- 依赖漂移和环境差异会让同一份脚本在同事电脑或新容器里直接失败。
+- 每个团队重造 Agent 循环、工具注册表和会话存储，到生产才发现还要鉴权、重试和审计。
+- GIL 与长任务让并发调优变成另一个独立项目，偏离真正的自动化目标。
+
+### 接入 Hub 契约后改变什么
+
+- Python 继续做数据、脚本和原生工具函数，通过类型化客户端接入，而不是嵌进另一套 Agent 框架。
+- 模型路由、会话、任务编排、MCP 和鉴权交给 Z-AgentHub，Python 工具保持小而可测试。
+- Hub 可与 Python 服务同机运行，C++、Java、TypeScript、R 客户端也能加入同一批会话。
+
+### 原型之痛：脚本与 Hub 托管服务
+
+| 原型之痛 | 典型脚本 | 本客户端加 Hub |
+| --- | --- | --- |
+| 环境漂移 | 只在某台电脑能跑 | 统一协议边界 |
+| 没有审计 | 只有打印日志 | 会话记录工具调用 |
+| 再写框架 | 脚本里塞 Agent 循环 | Hub 接管循环 |
+
+本仓库不包含模型运行时，只提供类型化 Python 客户端、可替换传输边界和探针。让 Python 继续最快地造工具，而不用再造平台。
 
 ---
 

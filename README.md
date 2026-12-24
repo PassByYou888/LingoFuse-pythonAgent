@@ -1,8 +1,52 @@
 # LingoFuse-pythonAgent — Python Client for Z-AgentHub
 
+English | [简体中文](README_zh.md)
+
 **Official Python client for [Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub).** It connects to the unified LingoFuse JSON protocol and contains no self-hosted LLM or agent service.
 
 All agent capabilities — models, multimodal input, structured output, sessions, task orchestration, MCP and authentication — belong to Z-AgentHub. This repository supplies the typed Python client, a mockable transport boundary and an interoperability probe.
+
+---
+
+<!-- z-agenthub-language-fit-start -->
+
+## Python: stop promoting prototype scripts into production Agents
+
+Python is where data work and internal tools become Agents fastest. It is also where a notebook script quietly turns into an unowned service with no auth, queue or audit. This client draws a clean line: Python brings the tools and data; Z-AgentHub brings the Agent runtime.
+
+### A prototype tool becoming a governed Agent action
+
+```mermaid
+flowchart LR
+    Script["Existing Python script or notebook"] --> Tool["Python tool provider"]
+    Tool -->|"LingoFuse JSON"| Hub["Z-AgentHub runtime"]
+    Hub --> Model["Models and MCP tools"]
+    Hub --> Session["Shared session state"]
+    Session --> Client["Any supported language client"]
+    Tool --> Data["Data and internal APIs"]
+```
+
+### Why Python prototypes become fragile
+
+- Dependency drift and environment differences break the same script on a teammate's machine or a fresh container.
+- Each team rebuilds its own Agent loop, tool registry and session store, then discovers production needs auth, retries and audit later.
+- The GIL and long-running jobs make concurrency tuning a separate project from the actual automation.
+
+### What changes with the Hub contract
+
+- Keep Python for data, scripts and native tool functions; connect them through the typed client instead of embedding another Agent framework.
+- Let Z-AgentHub own model routing, sessions, task orchestration, MCP and authentication while Python tools stay small and testable.
+- Run the Hub on the same host as a Python service and let C++, Java, TypeScript or R clients join the same sessions.
+
+### Prototype pain: script vs. Hub-backed service
+
+| Prototype pain | Typical script | With this client and Hub |
+| --- | --- | --- |
+| Environment drift | Works on one laptop | One protocol boundary |
+| No audit trail | Print statements only | Session records tool calls |
+| Second framework | Agent loop inside script | Hub owns the loop |
+
+This repository does not contain a model runtime. It is the typed Python client, transport boundary and probe that let Python stay the fastest way to build tools without rebuilding the platform around it.
 
 ---
 
